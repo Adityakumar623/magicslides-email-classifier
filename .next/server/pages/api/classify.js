@@ -1,0 +1,46 @@
+"use strict";
+/*
+ * ATTENTION: An "eval-source-map" devtool has been used.
+ * This devtool is neither made for production nor for readable output files.
+ * It uses "eval()" calls to create a separate source file with attached SourceMaps in the browser devtools.
+ * If you are trying to read the output file, select a different devtool (https://webpack.js.org/configuration/devtool/)
+ * or disable the default devtool with "devtool: false".
+ * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
+ */
+(() => {
+var exports = {};
+exports.id = "pages/api/classify";
+exports.ids = ["pages/api/classify"];
+exports.modules = {
+
+/***/ "axios":
+/*!************************!*\
+  !*** external "axios" ***!
+  \************************/
+/***/ ((module) => {
+
+module.exports = import("axios");;
+
+/***/ }),
+
+/***/ "(api)/./pages/api/classify.js":
+/*!*******************************!*\
+  !*** ./pages/api/classify.js ***!
+  \*******************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+eval("__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {\n__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (/* binding */ handler)\n/* harmony export */ });\n/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ \"axios\");\nvar __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([axios__WEBPACK_IMPORTED_MODULE_0__]);\naxios__WEBPACK_IMPORTED_MODULE_0__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];\n\nconst PROMPT = (email)=>`Classify the following email into one of these categories: Important, Promotions, Social, Marketing, Spam, General.\\n\\nEmail subject: ${email.subject}\\nFrom: ${email.from}\\nSnippet: ${email.snippet}\\nFull body: ${email.body}\\n\\nReturn a single word category exactly matching one of: Important, Promotions, Social, Marketing, Spam, General.`;\nasync function handler(req, res) {\n    if (req.method !== \"POST\") return res.status(405).send(\"Use POST\");\n    const { openaiKey, emails } = req.body;\n    if (!openaiKey) return res.status(400).send(\"Missing openaiKey\");\n    if (!Array.isArray(emails)) return res.status(400).send(\"Missing emails array\");\n    try {\n        const classifications = [];\n        for (const email of emails){\n            const prompt = PROMPT(email);\n            const resp = await axios__WEBPACK_IMPORTED_MODULE_0__[\"default\"].post(\"https://api.openai.com/v1/chat/completions\", {\n                model: \"gpt-4o-mini\",\n                messages: [\n                    {\n                        role: \"user\",\n                        content: prompt\n                    }\n                ],\n                temperature: 0\n            }, {\n                headers: {\n                    Authorization: `Bearer ${openaiKey}`,\n                    \"Content-Type\": \"application/json\"\n                }\n            });\n            const text = resp.data.choices?.[0]?.message?.content?.trim() || \"General\";\n            const cat = [\n                \"Important\",\n                \"Promotions\",\n                \"Social\",\n                \"Marketing\",\n                \"Spam\",\n                \"General\"\n            ].find((c)=>text.toLowerCase().includes(c.toLowerCase())) || text.split(\"\\n\")[0].split(\".\")[0];\n            classifications.push(cat || \"General\");\n        }\n        res.json({\n            classifications\n        });\n    } catch (err) {\n        console.error(err.response?.data || err.message);\n        res.status(500).send(\"Failed to classify emails: \" + (err.response?.data?.error?.message || err.message));\n    }\n}\n\n__webpack_async_result__();\n} catch(e) { __webpack_async_result__(e); } });//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiKGFwaSkvLi9wYWdlcy9hcGkvY2xhc3NpZnkuanMiLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7QUFBeUI7QUFFekIsTUFBTUMsU0FBUyxDQUFDQyxRQUFVLENBQUMsc0lBQXNJLEVBQUVBLE1BQU1DLE9BQU8sQ0FBQyxRQUFRLEVBQUVELE1BQU1FLElBQUksQ0FBQyxXQUFXLEVBQUVGLE1BQU1HLE9BQU8sQ0FBQyxhQUFhLEVBQUVILE1BQU1JLElBQUksQ0FBQyxtSEFBbUgsQ0FBQztBQUVoVyxlQUFlQyxRQUFRQyxHQUFHLEVBQUVDLEdBQUc7SUFDNUMsSUFBSUQsSUFBSUUsTUFBTSxLQUFLLFFBQVEsT0FBT0QsSUFBSUUsTUFBTSxDQUFDLEtBQUtDLElBQUksQ0FBQztJQUN2RCxNQUFNLEVBQUVDLFNBQVMsRUFBRUMsTUFBTSxFQUFFLEdBQUdOLElBQUlGLElBQUk7SUFDdEMsSUFBSSxDQUFDTyxXQUFXLE9BQU9KLElBQUlFLE1BQU0sQ0FBQyxLQUFLQyxJQUFJLENBQUM7SUFDNUMsSUFBSSxDQUFDRyxNQUFNQyxPQUFPLENBQUNGLFNBQVMsT0FBT0wsSUFBSUUsTUFBTSxDQUFDLEtBQUtDLElBQUksQ0FBQztJQUV4RCxJQUFJO1FBQ0YsTUFBTUssa0JBQWtCLEVBQUU7UUFDMUIsS0FBSyxNQUFNZixTQUFTWSxPQUFRO1lBQzFCLE1BQU1JLFNBQVNqQixPQUFPQztZQUN0QixNQUFNaUIsT0FBTyxNQUFNbkIsa0RBQVUsQ0FBQyw4Q0FBOEM7Z0JBQzFFcUIsT0FBTztnQkFDUEMsVUFBVTtvQkFBQzt3QkFBRUMsTUFBTTt3QkFBUUMsU0FBU047b0JBQU87aUJBQUU7Z0JBQzdDTyxhQUFhO1lBQ2YsR0FBRztnQkFDREMsU0FBUztvQkFBRUMsZUFBZSxDQUFDLE9BQU8sRUFBRWQsVUFBVSxDQUFDO29CQUFFLGdCQUFnQjtnQkFBbUI7WUFDdEY7WUFDQSxNQUFNZSxPQUFPVCxLQUFLVSxJQUFJLENBQUNDLE9BQU8sRUFBRSxDQUFDLEVBQUUsRUFBRUMsU0FBU1AsU0FBU1EsVUFBVTtZQUNqRSxNQUFNQyxNQUFNO2dCQUFFO2dCQUFZO2dCQUFhO2dCQUFTO2dCQUFZO2dCQUFPO2FBQVUsQ0FBQ0MsSUFBSSxDQUFDQyxDQUFBQSxJQUFJUCxLQUFLUSxXQUFXLEdBQUdDLFFBQVEsQ0FBQ0YsRUFBRUMsV0FBVyxRQUFVUixLQUFLVSxLQUFLLENBQUMsS0FBSyxDQUFDLEVBQUUsQ0FBQ0EsS0FBSyxDQUFDLElBQUksQ0FBQyxFQUFFO1lBQzNLckIsZ0JBQWdCc0IsSUFBSSxDQUFDTixPQUFPO1FBQzlCO1FBRUF4QixJQUFJK0IsSUFBSSxDQUFDO1lBQUV2QjtRQUFnQjtJQUM3QixFQUFFLE9BQU93QixLQUFLO1FBQ1pDLFFBQVFDLEtBQUssQ0FBQ0YsSUFBSUcsUUFBUSxFQUFFZixRQUFRWSxJQUFJVixPQUFPO1FBQy9DdEIsSUFBSUUsTUFBTSxDQUFDLEtBQUtDLElBQUksQ0FBQyxnQ0FBaUM2QixDQUFBQSxJQUFJRyxRQUFRLEVBQUVmLE1BQU1jLE9BQU9aLFdBQVdVLElBQUlWLE9BQU87SUFDekc7QUFDRiIsInNvdXJjZXMiOlsid2VicGFjazovL21hZ2ljc2xpZGVzLWVtYWlsLWNsYXNzaWZpZXIvLi9wYWdlcy9hcGkvY2xhc3NpZnkuanM/Zjc1NCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgYXhpb3MgZnJvbSAnYXhpb3MnXG5cbmNvbnN0IFBST01QVCA9IChlbWFpbCkgPT4gYENsYXNzaWZ5IHRoZSBmb2xsb3dpbmcgZW1haWwgaW50byBvbmUgb2YgdGhlc2UgY2F0ZWdvcmllczogSW1wb3J0YW50LCBQcm9tb3Rpb25zLCBTb2NpYWwsIE1hcmtldGluZywgU3BhbSwgR2VuZXJhbC5cXG5cXG5FbWFpbCBzdWJqZWN0OiAke2VtYWlsLnN1YmplY3R9XFxuRnJvbTogJHtlbWFpbC5mcm9tfVxcblNuaXBwZXQ6ICR7ZW1haWwuc25pcHBldH1cXG5GdWxsIGJvZHk6ICR7ZW1haWwuYm9keX1cXG5cXG5SZXR1cm4gYSBzaW5nbGUgd29yZCBjYXRlZ29yeSBleGFjdGx5IG1hdGNoaW5nIG9uZSBvZjogSW1wb3J0YW50LCBQcm9tb3Rpb25zLCBTb2NpYWwsIE1hcmtldGluZywgU3BhbSwgR2VuZXJhbC5gXG5cbmV4cG9ydCBkZWZhdWx0IGFzeW5jIGZ1bmN0aW9uIGhhbmRsZXIocmVxLCByZXMpIHtcbiAgaWYgKHJlcS5tZXRob2QgIT09ICdQT1NUJykgcmV0dXJuIHJlcy5zdGF0dXMoNDA1KS5zZW5kKCdVc2UgUE9TVCcpXG4gIGNvbnN0IHsgb3BlbmFpS2V5LCBlbWFpbHMgfSA9IHJlcS5ib2R5XG4gIGlmICghb3BlbmFpS2V5KSByZXR1cm4gcmVzLnN0YXR1cyg0MDApLnNlbmQoJ01pc3Npbmcgb3BlbmFpS2V5JylcbiAgaWYgKCFBcnJheS5pc0FycmF5KGVtYWlscykpIHJldHVybiByZXMuc3RhdHVzKDQwMCkuc2VuZCgnTWlzc2luZyBlbWFpbHMgYXJyYXknKVxuXG4gIHRyeSB7XG4gICAgY29uc3QgY2xhc3NpZmljYXRpb25zID0gW11cbiAgICBmb3IgKGNvbnN0IGVtYWlsIG9mIGVtYWlscykge1xuICAgICAgY29uc3QgcHJvbXB0ID0gUFJPTVBUKGVtYWlsKVxuICAgICAgY29uc3QgcmVzcCA9IGF3YWl0IGF4aW9zLnBvc3QoJ2h0dHBzOi8vYXBpLm9wZW5haS5jb20vdjEvY2hhdC9jb21wbGV0aW9ucycsIHtcbiAgICAgICAgbW9kZWw6ICdncHQtNG8tbWluaScsXG4gICAgICAgIG1lc3NhZ2VzOiBbeyByb2xlOiAndXNlcicsIGNvbnRlbnQ6IHByb21wdCB9XSxcbiAgICAgICAgdGVtcGVyYXR1cmU6IDBcbiAgICAgIH0sIHtcbiAgICAgICAgaGVhZGVyczogeyBBdXRob3JpemF0aW9uOiBgQmVhcmVyICR7b3BlbmFpS2V5fWAsICdDb250ZW50LVR5cGUnOiAnYXBwbGljYXRpb24vanNvbicgfVxuICAgICAgfSlcbiAgICAgIGNvbnN0IHRleHQgPSByZXNwLmRhdGEuY2hvaWNlcz8uWzBdPy5tZXNzYWdlPy5jb250ZW50Py50cmltKCkgfHwgJ0dlbmVyYWwnXG4gICAgICBjb25zdCBjYXQgPSAoWydJbXBvcnRhbnQnLCdQcm9tb3Rpb25zJywnU29jaWFsJywnTWFya2V0aW5nJywnU3BhbScsJ0dlbmVyYWwnXS5maW5kKGM9PiB0ZXh0LnRvTG93ZXJDYXNlKCkuaW5jbHVkZXMoYy50b0xvd2VyQ2FzZSgpKSkgKSB8fCB0ZXh0LnNwbGl0KCdcXG4nKVswXS5zcGxpdCgnLicpWzBdXG4gICAgICBjbGFzc2lmaWNhdGlvbnMucHVzaChjYXQgfHwgJ0dlbmVyYWwnKVxuICAgIH1cblxuICAgIHJlcy5qc29uKHsgY2xhc3NpZmljYXRpb25zIH0pXG4gIH0gY2F0Y2ggKGVycikge1xuICAgIGNvbnNvbGUuZXJyb3IoZXJyLnJlc3BvbnNlPy5kYXRhIHx8IGVyci5tZXNzYWdlKVxuICAgIHJlcy5zdGF0dXMoNTAwKS5zZW5kKCdGYWlsZWQgdG8gY2xhc3NpZnkgZW1haWxzOiAnICsgKGVyci5yZXNwb25zZT8uZGF0YT8uZXJyb3I/Lm1lc3NhZ2UgfHwgZXJyLm1lc3NhZ2UpKVxuICB9XG59XG4iXSwibmFtZXMiOlsiYXhpb3MiLCJQUk9NUFQiLCJlbWFpbCIsInN1YmplY3QiLCJmcm9tIiwic25pcHBldCIsImJvZHkiLCJoYW5kbGVyIiwicmVxIiwicmVzIiwibWV0aG9kIiwic3RhdHVzIiwic2VuZCIsIm9wZW5haUtleSIsImVtYWlscyIsIkFycmF5IiwiaXNBcnJheSIsImNsYXNzaWZpY2F0aW9ucyIsInByb21wdCIsInJlc3AiLCJwb3N0IiwibW9kZWwiLCJtZXNzYWdlcyIsInJvbGUiLCJjb250ZW50IiwidGVtcGVyYXR1cmUiLCJoZWFkZXJzIiwiQXV0aG9yaXphdGlvbiIsInRleHQiLCJkYXRhIiwiY2hvaWNlcyIsIm1lc3NhZ2UiLCJ0cmltIiwiY2F0IiwiZmluZCIsImMiLCJ0b0xvd2VyQ2FzZSIsImluY2x1ZGVzIiwic3BsaXQiLCJwdXNoIiwianNvbiIsImVyciIsImNvbnNvbGUiLCJlcnJvciIsInJlc3BvbnNlIl0sInNvdXJjZVJvb3QiOiIifQ==\n//# sourceURL=webpack-internal:///(api)/./pages/api/classify.js\n");
+
+/***/ })
+
+};
+;
+
+// load runtime
+var __webpack_require__ = require("../../webpack-api-runtime.js");
+__webpack_require__.C(exports);
+var __webpack_exec__ = (moduleId) => (__webpack_require__(__webpack_require__.s = moduleId))
+var __webpack_exports__ = (__webpack_exec__("(api)/./pages/api/classify.js"));
+module.exports = __webpack_exports__;
+
+})();
